@@ -10,16 +10,16 @@ import {
 import { buildSamratYantra } from './buildings/samratYantra';
 import { buildFourGates } from './buildings/fourGates';
 import { buildRoundDial } from './buildings/roundDial';
-import { buildStepwellVault } from './buildings/stepwellVault';
+import { buildStepwellVault, STEPWELL_HOLE_HALF } from './buildings/stepwellVault';
 import { buildGravitonRing } from './buildings/gravitonRing';
-import { buildRiskBowl } from './buildings/riskBowl';
+import { buildRiskBowl, RISK_BOWL_RADIUS } from './buildings/riskBowl';
 import { buildSevenDials } from './buildings/sevenDials';
 import { buildStonePath } from './buildings/stonePath';
 
 interface CameraStop {
   id: string;
   mood: keyof typeof MOODS;
-  sunHourAngleDeg: number; // Used for scroll-driven stops (stop 0 uses real Jaipur sun)
+  sunHourAngleDeg: number;
   sunDeclinationDeg: number;
   desktop: { pos: [number, number, number]; target: [number, number, number] };
   tablet: { pos: [number, number, number]; target: [number, number, number] };
@@ -28,130 +28,125 @@ interface CameraStop {
   shadowFrustum: number;
 }
 
-/**
- * Carefully composed camera stops for desktop (1440px), tablet (820px), and mobile (390px)
- * so text panels NEVER overlap buildings:
- * - Desktop: panels sit on left/right edge; lookAt shifts opposite so monument fills clear half.
- * - Tablet/Mobile: panels sit in lower 55%; lookAt shifts down so monument sits in upper 42%.
- */
+/** Spaced 115 units apart along X with soft cashmere fog for pure one-building-per-section framing (A10). */
 const STOPS: CameraStop[] = [
-  // 0: Hero — Dev Mukhija · Great Sundial (panel LEFT on desktop)
+  // 0: Hero — monumental "Dev Mukhija" across cornflower sky, Samrat Yantra rising below/right (A2)
   {
     id: 'overview',
-    mood: 'morning',
+    mood: 'heroDay',
     sunHourAngleDeg: -38,
     sunDeclinationDeg: 10,
-    desktop: { pos: [14, 15.5, 42], target: [-6.8, 7.6, -2.5] },
-    tablet: { pos: [12, 16, 52], target: [0, 1.5, -2.0] },
-    mobile: { pos: [9, 19, 76], target: [0, -7.2, -2.0] },
+    desktop: { pos: [16, 11.2, 46], target: [-1.2, 11.2, -2.5] },
+    tablet: { pos: [12, 12.2, 54], target: [0, 9.2, -2.0] },
+    mobile: { pos: [10, 13.5, 62], target: [0, 7.6, -2.0] },
     shadowTarget: [0, 6, 0],
     shadowFrustum: 28,
   },
-  // 1: What I do — Great Sundial closer (panel LEFT on desktop)
+  // 1: What I do — Samrat Yantra arches closer (left text, right building)
   {
     id: 'craft',
     mood: 'morning',
-    sunHourAngleDeg: -52,
+    sunHourAngleDeg: -48,
     sunDeclinationDeg: 12,
-    desktop: { pos: [-14, 12.2, 32], target: [-7.0, 7.8, -3.5] },
-    tablet: { pos: [-12, 13.5, 40], target: [0, 1.8, -3.5] },
-    mobile: { pos: [-10, 15, 52], target: [0, -4.0, -3.5] },
+    desktop: { pos: [-26, 9.2, 27], target: [-7.5, 6.8, -2.5] },
+    tablet: { pos: [-24, 10.5, 36], target: [0, 2.2, -2.5] },
+    mobile: { pos: [-22, 12, 44], target: [0, -1.8, -2.5] },
     shadowTarget: [0, 6, 0],
     shadowFrustum: 26,
   },
-  // 2: Loan origination — Four Gates at (44, 0, -14) (panel RIGHT on desktop)
+  // 2: Loan origination — Four Rajasthani arched gates at (115, 0, 0) (right text, left gates)
   {
     id: 'origination',
     mood: 'morning',
     sunHourAngleDeg: -42,
     sunDeclinationDeg: 12,
-    desktop: { pos: [57, 13.5, 16], target: [49.5, 3.8, -14] },
-    tablet: { pos: [56, 15.5, 24], target: [44, -1.5, -14] },
-    mobile: { pos: [54, 18, 35], target: [44, -5.8, -14] },
-    shadowTarget: [44, 2, -14],
-    shadowFrustum: 24,
+    desktop: { pos: [126, 9.6, 36], target: [120.5, 3.6, 1.5] },
+    tablet: { pos: [126, 12.5, 42], target: [115, -1.2, 1.5] },
+    mobile: { pos: [124, 15.0, 50], target: [115, -4.5, 1.5] },
+    shadowTarget: [115, 2, 0],
+    shadowFrustum: 28,
   },
-  // 3: Loan servicing & APIs — Round Dial at (76, 0, 22) (panel LEFT on desktop)
+  // 3: Loan servicing & APIs — Standing round dial & 12 blue bars at (230, 0, 0) (left text, right dial)
   {
     id: 'servicing',
     mood: 'noon',
     sunHourAngleDeg: -16,
     sunDeclinationDeg: 15,
-    desktop: { pos: [82, 20, 48], target: [70.2, 2.5, 22] },
-    tablet: { pos: [82, 23, 54], target: [76, -3.2, 22] },
-    mobile: { pos: [82, 27, 64], target: [76, -7.8, 22] },
-    shadowTarget: [76, 2, 22],
-    shadowFrustum: 22,
+    desktop: { pos: [238, 10.5, 30], target: [223.0, 4.4, 0] },
+    tablet: { pos: [236, 12.5, 36], target: [230, -0.4, 0] },
+    mobile: { pos: [234, 14.5, 44], target: [230, -4.2, 0] },
+    shadowTarget: [230, 4, 0],
+    shadowFrustum: 24,
   },
-  // 4: Stepwell Vault — Stepped Water Tank at (36, 0, 56) (panel RIGHT on desktop)
+  // 4: Stepwell Vault — Sunk stepwell w/ central 75% tower at (345, 0, 0) (right text, left tank)
   {
     id: 'vault',
     mood: 'noon',
-    sunHourAngleDeg: 6,
+    sunHourAngleDeg: 10,
     sunDeclinationDeg: 18,
-    desktop: { pos: [50, 21, 82], target: [42.0, 2.8, 56] },
-    tablet: { pos: [49, 24, 88], target: [36, -3.2, 56] },
-    mobile: { pos: [47, 28, 100], target: [36, -7.8, 56] },
-    shadowTarget: [36, 2, 56],
+    desktop: { pos: [358, 16.5, 24], target: [350.5, -1.8, 0] },
+    tablet: { pos: [356, 19.5, 28], target: [345, -4.8, 0] },
+    mobile: { pos: [354, 22.5, 33], target: [345, -7.8, 0] },
+    shadowTarget: [345, -1, 0],
     shadowFrustum: 24,
   },
-  // 5: Graviton — Ring on 5 Pylons at (-40, 0, 54) (panel LEFT on desktop)
+  // 5: Graviton — Arched stone ring w/ engraved names & central dome at (460, 0, 0) (left text, right ring)
   {
     id: 'graviton',
     mood: 'afternoon',
     sunHourAngleDeg: 32,
     sunDeclinationDeg: 14,
-    desktop: { pos: [-26, 13.8, 86], target: [-48.0, 4.8, 54] },
-    tablet: { pos: [-28, 15.5, 92], target: [-40, -1.0, 54] },
-    mobile: { pos: [-26, 17.5, 102], target: [-40, -5.2, 54] },
-    shadowTarget: [-40, 3, 54],
-    shadowFrustum: 24,
+    desktop: { pos: [470, 9.6, 28], target: [452.5, 3.8, 0] },
+    tablet: { pos: [468, 11.8, 34], target: [460, -0.5, 0] },
+    mobile: { pos: [466, 14.2, 42], target: [460, -4.0, 0] },
+    shadowTarget: [460, 3, 0],
+    shadowFrustum: 26,
   },
-  // 6: Business Rule Engine — Sunken Bowl at (-72, 0, 12) (panel RIGHT on desktop)
+  // 6: Business Rule Engine — Sunk 3-sector hemisphere bowl at (575, 0, 0) (right text, left bowl)
   {
     id: 'bre',
     mood: 'sunset',
-    sunHourAngleDeg: 58,
-    sunDeclinationDeg: 10,
-    desktop: { pos: [-59, 19.5, 36], target: [-66.0, 2.6, 12] },
-    tablet: { pos: [-60, 22, 43], target: [-72, -3.2, 12] },
-    mobile: { pos: [-60, 26, 52], target: [-72, -7.4, 12] },
-    shadowTarget: [-72, 2, 12],
+    sunHourAngleDeg: 52,
+    sunDeclinationDeg: 12,
+    desktop: { pos: [586, 16.8, 22], target: [579.8, -1.8, 0] },
+    tablet: { pos: [584, 19.5, 26], target: [575, -4.8, 0] },
+    mobile: { pos: [582, 22.5, 31], target: [575, -7.8, 0] },
+    shadowTarget: [575, -1, 0],
     shadowFrustum: 22,
   },
-  // 7: Technical skills — Seven Small Sundials at (-58, 0, -48) (panel LEFT on desktop)
+  // 7: Technical skills — Seven small sundials MUCH CLOSER (A11) at (690, 0, 0) (left text, right dials)
   {
     id: 'skills',
     mood: 'sunset',
-    sunHourAngleDeg: 68,
+    sunHourAngleDeg: 62,
     sunDeclinationDeg: 8,
-    desktop: { pos: [-47, 15.2, -5], target: [-68.0, 2.5, -48] },
-    tablet: { pos: [-50, 15, -6], target: [-58, -2.5, -48] },
-    mobile: { pos: [-50, 18, 10], target: [-58, -6.8, -48] },
-    shadowTarget: [-58, 2, -48],
-    shadowFrustum: 28,
+    desktop: { pos: [695, 8.2, 29.0], target: [686.2, 2.3, 0] },
+    tablet: { pos: [693, 9.2, 27], target: [690, -0.8, 0] },
+    mobile: { pos: [692, 11.4, 36], target: [690, -3.5, 0] },
+    shadowTarget: [690, 2, 0],
+    shadowFrustum: 24,
   },
-  // 8: Path — Stone Path & Four Lamps at (0, 0, -54) (panel LEFT on desktop)
+  // 8: Path — Stone path & 4 warm lamps at (805, 0, 0) (left text, right path)
   {
     id: 'path',
     mood: 'dusk',
-    sunHourAngleDeg: 82,
-    sunDeclinationDeg: 5,
-    desktop: { pos: [12, 9.8, -28], target: [-5.6, 2.8, -54] },
-    tablet: { pos: [11, 11.5, -22], target: [0, -1.6, -54] },
-    mobile: { pos: [10, 13.5, -12], target: [0, -5.8, -54] },
-    shadowTarget: [0, 2, -54],
+    sunHourAngleDeg: 80,
+    sunDeclinationDeg: 4,
+    desktop: { pos: [816, 8.8, 24], target: [799.2, 2.5, 0] },
+    tablet: { pos: [815, 11.0, 29], target: [805, -0.8, 0] },
+    mobile: { pos: [814, 13.0, 36], target: [805, -3.8, 0] },
+    shadowTarget: [805, 2, 0],
     shadowFrustum: 28,
   },
-  // 9: Contact — Great Sundial under polar star trails (panel LEFT on desktop)
+  // 9: Contact — Great Sundial under polar star trails against espresso night sky (A1)
   {
     id: 'contact',
     mood: 'night',
     sunHourAngleDeg: 95,
     sunDeclinationDeg: 0,
-    desktop: { pos: [13, 8.6, 36], target: [-6.8, 10.6, -8.5] },
-    tablet: { pos: [11, 10, 46], target: [0, 4.2, -8.0] },
-    mobile: { pos: [9, 11.5, 58], target: [0, -1.8, -8.0] },
+    desktop: { pos: [14, 8.6, 36], target: [-6.8, 10.6, -8.5] },
+    tablet: { pos: [11, 10.2, 46], target: [0, 4.5, -8.0] },
+    mobile: { pos: [9, 11.8, 56], target: [0, -0.5, -8.0] },
     shadowTarget: [0, 6, 0],
     shadowFrustum: 30,
   },
@@ -161,6 +156,7 @@ function lerpMood(a: MoodPalette, b: MoodPalette, t: number, out: MoodPalette): 
   out.zenith.lerpColors(a.zenith, b.zenith, t);
   out.horizon.lerpColors(a.horizon, b.horizon, t);
   out.fog.lerpColors(a.fog, b.fog, t);
+  out.groundTint.lerpColors(a.groundTint, b.groundTint, t);
   out.sunColor.lerpColors(a.sunColor, b.sunColor, t);
   out.sunIntensity = THREE.MathUtils.lerp(a.sunIntensity, b.sunIntensity, t);
   out.hemiSky.lerpColors(a.hemiSky, b.hemiSky, t);
@@ -169,6 +165,37 @@ function lerpMood(a: MoodPalette, b: MoodPalette, t: number, out: MoodPalette): 
   out.starOpacity = THREE.MathUtils.lerp(a.starOpacity, b.starOpacity, t);
   out.nightDomeGlow = THREE.MathUtils.lerp(a.nightDomeGlow, b.nightDomeGlow, t);
   out.waterSky.lerpColors(a.waterSky, b.waterSky, t);
+}
+
+/** Build plain cashmere ground with real cutouts at StepwellVault (x=345) and RiskBowl (x=575). */
+function buildHoledGround(): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  shape.moveTo(-220, -240);
+  shape.lineTo(1060, -240);
+  shape.lineTo(1060, 240);
+  shape.lineTo(-220, 240);
+  shape.closePath();
+
+  // Rectangular hole for sunken Stepwell Vault at (345, 0, 0)
+  const sh = STEPWELL_HOLE_HALF;
+  const wellHole = new THREE.Path();
+  wellHole.moveTo(345 - sh, -sh);
+  wellHole.lineTo(345 + sh, -sh);
+  wellHole.lineTo(345 + sh, sh);
+  wellHole.lineTo(345 - sh, sh);
+  wellHole.closePath();
+  shape.holes.push(wellHole);
+
+  // Circular hole for sunken Business Rule Engine hemisphere bowl at (575, 0, 0)
+  const bowlHole = new THREE.Path();
+  bowlHole.absarc(575, 0, RISK_BOWL_RADIUS, 0, Math.PI * 2, true);
+  shape.holes.push(bowlHole);
+
+  const geo = new THREE.ShapeGeometry(shape, 48);
+  // rotateX(-PI/2): (sx, sy, 0) -> (sx, 0, -sy) — holes centered at z = 0 match strictly!
+  geo.rotateX(-Math.PI / 2);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 function parseForcedJaipurDate(): Date | null {
@@ -193,7 +220,7 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
       antialias: true,
       alpha: false,
       powerPreference: 'high-performance',
-      preserveDrawingBuffer: dialCamMode, // Allows pixel readback for sundial verification test
+      preserveDrawingBuffer: dialCamMode,
     });
   } catch {
     return false;
@@ -203,77 +230,60 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
   renderer.setPixelRatio(currentPixelRatio);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  // A1: NoToneMapping preserves true cornflower #5370c5 sky, #5674c9 dome & warm espresso #382d28 night!
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const fog = new THREE.Fog('#eae2d7', 72, 225);
+  const fog = new THREE.Fog('#e6e2dc', 44, 118);
   scene.fog = fog;
-  scene.background = new THREE.Color('#ede8df');
+  scene.background = new THREE.Color('#e6e2dc');
 
-  const camera = new THREE.PerspectiveCamera(
-    38,
-    window.innerWidth / window.innerHeight,
-    0.5,
-    460
-  );
+  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.5, 420);
 
   const materials = createMaterialBank();
   const lighting = createLightingRig(scene, isSmallDevice);
 
-  // Expansive ashlar stone courtyard ground
-  const groundGeo = new THREE.PlaneGeometry(360, 360);
-  groundGeo.rotateX(-Math.PI / 2);
+  // Plain silky cashmere ground with REAL holes cut out beneath Stepwell & RiskBowl (A6, A7, A10)!
+  const groundGeo = buildHoledGround();
   const ground = new THREE.Mesh(groundGeo, materials.plaza);
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // Distant subtle perimeter horizon balustrade ring so the world reads like a Jaipur terrace
-  const ringWallGeo = new THREE.CylinderGeometry(128, 128, 2.2, 64, 1, true);
-  const ringWallMat = materials.stoneDeep.clone();
-  ringWallMat.side = THREE.BackSide;
-  const ringWall = new THREE.Mesh(ringWallGeo, ringWallMat);
-  ringWall.position.y = 1.1;
-  scene.add(ringWall);
-
-  // Construct all 8 monumental observatory structures
+  // Build all 8 monuments spaced cleanly along X
   const samrat = buildSamratYantra(materials);
   scene.add(samrat.group);
 
   const fourGates = buildFourGates(materials);
-  fourGates.group.position.set(44, 0, -14);
+  fourGates.group.position.set(115, 0, 0);
   scene.add(fourGates.group);
 
   const roundDial = buildRoundDial(materials);
-  roundDial.group.position.set(76, 0, 22);
+  roundDial.group.position.set(230, 0, 0);
   scene.add(roundDial.group);
 
   const stepwell = buildStepwellVault(materials);
-  stepwell.group.position.set(36, 0, 56);
+  stepwell.group.position.set(345, 0, 0);
   scene.add(stepwell.group);
 
   const graviton = buildGravitonRing(materials);
-  graviton.group.position.set(-40, 0, 54);
+  graviton.group.position.set(460, 0, 0);
   scene.add(graviton.group);
 
   const riskBowl = buildRiskBowl(materials);
-  riskBowl.group.position.set(-72, 0, 12);
+  riskBowl.group.position.set(575, 0, 0);
   scene.add(riskBowl.group);
 
   const sevenDials = buildSevenDials(materials);
-  sevenDials.group.position.set(-58, 0, -48);
+  sevenDials.group.position.set(690, 0, 0);
   scene.add(sevenDials.group);
 
   const stonePath = buildStonePath(materials);
-  stonePath.group.position.set(0, 0, -54);
+  stonePath.group.position.set(805, 0, 0);
   scene.add(stonePath.group);
 
-  // Section progress tracking (continuous 0..9 float across scroll height)
-  const sections = Array.from(
-    document.querySelectorAll<HTMLElement>('section.chapter[data-stop]')
-  );
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('section.chapter[data-stop]'));
 
   const getScrollStop = (): number => {
     if (sections.length < 2) return 0;
@@ -282,8 +292,7 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
     if (probe <= tops[0]) return 0;
     for (let i = 0; i < tops.length - 1; i++) {
       if (probe >= tops[i] && probe <= tops[i + 1]) {
-        const t = (probe - tops[i]) / Math.max(1, tops[i + 1] - tops[i]);
-        return i + t;
+        return i + (probe - tops[i]) / Math.max(1, tops[i + 1] - tops[i]);
       }
     }
     return tops.length - 1;
@@ -291,6 +300,18 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
 
   let targetStop = getScrollStop();
   let smoothStop = targetStop;
+
+  // C3: Subtle damped mouse parallax on desktop pointers
+  let pointerTargetX = 0;
+  let pointerTargetY = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  const onPointerMove = (e: PointerEvent) => {
+    if (reducedMotion || e.pointerType !== 'mouse') return;
+    pointerTargetX = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointerTargetY = (e.clientY / window.innerHeight - 0.5) * 2;
+  };
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
 
   const getBreakpoint = () => {
     const w = window.innerWidth;
@@ -303,11 +324,12 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
     zenith: new THREE.Color(),
     horizon: new THREE.Color(),
     fog: new THREE.Color(),
+    groundTint: new THREE.Color(),
     sunColor: new THREE.Color(),
-    sunIntensity: 2.5,
+    sunIntensity: 1.8,
     hemiSky: new THREE.Color(),
     hemiGround: new THREE.Color(),
-    hemiIntensity: 1.0,
+    hemiIntensity: 1.15,
     starOpacity: 0,
     nightDomeGlow: 0,
     waterSky: new THREE.Color(),
@@ -327,12 +349,6 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
   let realSun: SunState = computeJaipurSun(forcedDate ?? new Date());
   let lastSunCheckMs = performance.now();
 
-  // Optional clean orthographic-style overhead view for exact sundial shadow measurement
-  const applyDialCam = () => {
-    camera.position.set(0, 26, 22);
-    camera.lookAt(0, 6.2, -1.2);
-  };
-
   const applyFrame = (elapsed: number, stopVal: number) => {
     const idx = Math.min(STOPS.length - 2, Math.max(0, Math.floor(stopVal)));
     const frac = THREE.MathUtils.clamp(stopVal - idx, 0, 1);
@@ -343,7 +359,8 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
     const bp = getBreakpoint();
 
     if (dialCamMode) {
-      applyDialCam();
+      camera.position.set(0, 26, 22);
+      camera.lookAt(0, 6.2, -1.2);
     } else {
       tmpPosA.set(...stopA[bp].pos);
       tmpPosB.set(...stopB[bp].pos);
@@ -351,11 +368,34 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
       tmpTargetB.set(...stopB[bp].target);
       tmpPos.lerpVectors(tmpPosA, tmpPosB, ease);
       tmpTarget.lerpVectors(tmpTargetA, tmpTargetB, ease);
+
+      // Gentle damped pointer sway (disabled on mobile/reduced motion)
+      if (!reducedMotion && bp === 'desktop') {
+        tmpPos.x += pointerX * 1.15;
+        tmpPos.y -= pointerY * 0.55;
+      }
       camera.position.copy(tmpPos);
       camera.lookAt(tmpTarget);
     }
 
-    // Shadow frustum follows current monument for razor-sharp shadows everywhere
+    // Move sky dome, stars & birds with camera X so horizon stays centered across all stops!
+    const camX = camera.position.x;
+    lighting.skyMesh.position.set(camX, 0, 0);
+    lighting.starsGroup.position.set(camX, 0, 0);
+    lighting.birdsGroup.position.set(camX, 0, 0);
+
+    // Pure one-building-per-section isolation: hide far buildings cleanly
+    const nearest = Math.round(stopVal);
+    samrat.group.visible = nearest <= 1 || nearest >= 9;
+    fourGates.group.visible = Math.abs(stopVal - 2) < 1.3;
+    roundDial.group.visible = Math.abs(stopVal - 3) < 1.3;
+    stepwell.group.visible = Math.abs(stopVal - 4) < 1.3;
+    graviton.group.visible = Math.abs(stopVal - 5) < 1.3;
+    riskBowl.group.visible = Math.abs(stopVal - 6) < 1.3;
+    sevenDials.group.visible = Math.abs(stopVal - 7) < 1.3;
+    stonePath.group.visible = Math.abs(stopVal - 8) < 1.3;
+
+    // Shadow frustum follows current monument
     tmpShadowTarget.set(
       THREE.MathUtils.lerp(stopA.shadowTarget[0], stopB.shadowTarget[0], ease),
       THREE.MathUtils.lerp(stopA.shadowTarget[1], stopB.shadowTarget[1], ease),
@@ -370,45 +410,41 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
       lighting.sunLight.shadow.camera.updateProjectionMatrix();
     }
 
-    // Refresh real Jaipur sun every 30s unless locked via ?jaipurTime=
     if (!forcedDate && performance.now() - lastSunCheckMs > 30_000) {
       realSun = computeJaipurSun(new Date());
       lastSunCheckMs = performance.now();
     }
 
-    // Blend mood: real-time Jaipur hero vs scroll-driven journey
     const heroMoodKey: keyof typeof MOODS = !realSun.isDaylight
       ? 'night'
       : realSun.altitudeDeg < 14
         ? 'sunset'
-        : realSun.altitudeDeg > 48
+        : realSun.altitudeDeg > 52
           ? 'noon'
-          : 'morning';
+          : 'heroDay';
 
     const moodA = idx === 0 ? MOODS[heroMoodKey] : MOODS[stopA.mood];
     const moodB = MOODS[stopB.mood];
     lerpMood(moodA, moodB, ease, blendedMood);
 
-    // Lift soft sky fill gently when real morning/evening sun is low so stone stays luminous
     if (stopVal < 0.8 && realSun.isDaylight && realSun.altitudeDeg < 22) {
       const lift = (1 - realSun.altitudeDeg / 22) * (1 - stopVal / 0.8);
-      blendedMood.hemiIntensity += lift * 0.42;
-      blendedMood.sunIntensity = Math.max(blendedMood.sunIntensity, 2.15);
+      blendedMood.hemiIntensity += lift * 0.35;
+      blendedMood.sunIntensity = Math.max(blendedMood.sunIntensity, 1.7);
     }
 
-    // Sun direction: strictly astronomical Jaipur sun on hero (stop 0), scroll sun beyond
     const heroBlend = THREE.MathUtils.clamp(1 - stopVal, 0, 1);
     const sDir = sunDirectionFromHourAngle(
       THREE.MathUtils.lerp(stopA.sunHourAngleDeg, stopB.sunHourAngleDeg, ease),
       THREE.MathUtils.lerp(stopA.sunDeclinationDeg, stopB.sunDeclinationDeg, ease),
       JAIPUR_LAT_DEG
     );
-    tmpScrollDir.set(sDir.x, Math.max(0.18, sDir.y), sDir.z).normalize();
-
+    tmpScrollDir.set(sDir.x, Math.max(0.24, sDir.y), sDir.z).normalize();
     if (realSun.isDaylight) {
-      tmpRealDir.set(realSun.direction.x, Math.max(0.06, realSun.direction.y), realSun.direction.z).normalize();
+      tmpRealDir
+        .set(realSun.direction.x, Math.max(0.06, realSun.direction.y), realSun.direction.z)
+        .normalize();
     } else {
-      // Soft high moonlight at night so dome silhouette stays cleanly sculpted
       tmpRealDir.set(-0.35, 0.72, 0.58).normalize();
     }
 
@@ -429,147 +465,131 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
     lighting.skyMaterial.uniforms.uZenith.value.copy(blendedMood.zenith);
     lighting.skyMaterial.uniforms.uHorizon.value.copy(blendedMood.horizon);
     lighting.skyMaterial.uniforms.uSunDir.value.copy(tmpSunDir);
-    lighting.skyMaterial.uniforms.uHaloStrength.value =
-      blendedMood.starOpacity > 0.5 ? 0.08 : 0.34;
+    lighting.skyMaterial.uniforms.uHaloStrength.value = blendedMood.starOpacity > 0.5 ? 0.05 : 0.16;
 
+    // Ground blends seamlessly into sky horizon fog (no sharp horizon wall!)
+    materials.plaza.color.copy(blendedMood.groundTint);
     fog.color.copy(blendedMood.fog);
     scene.background = blendedMood.fog;
 
-    // Night stars + polar star trails spinning around the North Celestial Pole
-    lighting.starMat.opacity = blendedMood.starOpacity * 0.9;
-    lighting.trailsMat.opacity = THREE.MathUtils.clamp((stopVal - 7.8) / 1.0, 0, 1) * 0.62 +
-      (stopVal < 0.7 && !realSun.isDaylight ? (1 - stopVal / 0.7) * 0.28 : 0);
+    // Stars & polar star trails around Jaipur's North Celestial Pole
+    lighting.starMat.opacity = blendedMood.starOpacity * 0.85;
+    lighting.trailsMat.opacity =
+      THREE.MathUtils.clamp((stopVal - 8.2) / 0.8, 0, 1) * 0.65 +
+      (stopVal < 0.7 && !realSun.isDaylight ? (1 - stopVal / 0.7) * 0.3 : 0);
     if (!reducedMotion) {
       lighting.trailsGroup.rotation.z = elapsed * 0.015;
     }
 
-    // Lit cornflower dome spotlight during dusk/night/night-hero
-    lighting.domeSpot.intensity = blendedMood.nightDomeGlow * 48;
+    lighting.domeSpot.intensity = blendedMood.nightDomeGlow * 42;
 
-    // Animated water ripples & dynamic sky reflection
     if (!reducedMotion) {
       materials.water.uniforms.uTime.value = elapsed;
     }
     materials.water.uniforms.uSkyColor.value.copy(blendedMood.waterSky);
 
-    // Subtle birds far behind monuments
-    lighting.birdsGroup.visible = blendedMood.starOpacity < 0.45 && !dialCamMode;
+    lighting.birdsGroup.visible = blendedMood.starOpacity < 0.4 && !dialCamMode && stopVal < 2.2;
     if (!reducedMotion) {
       lighting.updateBirds(elapsed);
     }
 
-    // Section-specific architectural motion from Plan §4
-    const gatesProg = THREE.MathUtils.clamp((stopVal - 1.35) / 0.9, 0.08, 1);
-    fourGates.update(gatesProg);
-
-    const dialProg = THREE.MathUtils.clamp((stopVal - 2.35) / 1.1, 0, 1);
-    roundDial.update(dialProg);
-
-    const vaultProg = THREE.MathUtils.clamp((stopVal - 3.35) / 0.95, 0, 1);
-    stepwell.update(vaultProg);
-
-    const gravitonProg = THREE.MathUtils.clamp((stopVal - 4.35) / 1.1, 0, 1);
-    graviton.update(gravitonProg, camera.position);
-
-    const breProg = THREE.MathUtils.clamp((stopVal - 5.35) / 1.1, 0, 1);
-    riskBowl.update(breProg);
-
-    const skillsProg = THREE.MathUtils.clamp((stopVal - 6.35) / 1.1, 0, 1);
-    sevenDials.update(skillsProg);
-
-    const pathProg = THREE.MathUtils.clamp((stopVal - 7.3) / 1.0, 0.08, 1);
-    stonePath.update(pathProg);
+    // Architectural motion per section
+    fourGates.update(THREE.MathUtils.clamp((stopVal - 1.15) / 0.85, 0.25, 1));
+    roundDial.update(THREE.MathUtils.clamp((stopVal - 2.35) / 1.1, 0, 1));
+    stepwell.update(THREE.MathUtils.clamp((stopVal - 3.15) / 0.85, 0.15, 1));
+    graviton.update(THREE.MathUtils.clamp((stopVal - 4.35) / 1.1, 0, 1));
+    riskBowl.update(THREE.MathUtils.clamp((stopVal - 5.35) / 1.1, 0, 1));
+    sevenDials.update(THREE.MathUtils.clamp((stopVal - 6.35) / 1.1, 0, 1));
+    stonePath.update(THREE.MathUtils.clamp((stopVal - 7.3) / 1.0, 0.12, 1));
   };
 
-  // Mark body ready so CSS swaps from static fallback to live 3D canvas
+  // C4: Graceful WebGL context-lost recovery (show plain page, then restore 3D automatically)
+  let contextLost = false;
+  const onContextLost = (e: Event) => {
+    e.preventDefault();
+    contextLost = true;
+    document.body.classList.remove('has-webgl');
+    document.body.classList.add('no-webgl');
+    canvas.classList.remove('is-ready');
+  };
+  const onContextRestored = () => {
+    contextLost = false;
+    document.body.classList.remove('no-webgl');
+    document.body.classList.add('has-webgl');
+    canvas.classList.add('is-ready');
+    applyFrame(0, smoothStop);
+    renderer.render(scene, camera);
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost, false);
+  canvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
   document.body.classList.add('has-webgl');
   canvas.classList.add('is-ready');
 
   const onResize = () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    camera.aspect = w / h;
+    camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-    if (reducedMotion) {
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    if (reducedMotion && !contextLost) {
       applyFrame(0, targetStop);
       renderer.render(scene, camera);
     }
   };
   const onScroll = () => {
     targetStop = getScrollStop();
-    if (reducedMotion) {
+    if (reducedMotion && !contextLost) {
       smoothStop = targetStop;
       applyFrame(0, smoothStop);
       renderer.render(scene, camera);
     }
   };
-
   window.addEventListener('resize', onResize);
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Expose minimal read-only telemetry hook for automated sundial & camera tests
   (window as unknown as Record<string, unknown>).__OBSERVATORY__ = {
     getSunState: () => realSun,
     setStop: (s: number) => {
       targetStop = s;
       smoothStop = s;
       applyFrame(0, s);
-      renderer.render(scene, camera);
+      if (!contextLost) renderer.render(scene, camera);
     },
     setJaipurTime: (isoLocal: string) => {
       const parsed = new Date(
-        isoLocal.includes('+') || isoLocal.endsWith('Z')
-          ? isoLocal
-          : `${isoLocal}:00+05:30`
+        isoLocal.includes('+') || isoLocal.endsWith('Z') ? isoLocal : `${isoLocal}:00+05:30`
       );
       if (!Number.isNaN(parsed.getTime())) {
         realSun = computeJaipurSun(parsed);
         applyFrame(0, smoothStop);
-        renderer.render(scene, camera);
+        if (!contextLost) renderer.render(scene, camera);
       }
       return realSun;
     },
-    getFrameInfo: () => ({
-      camera: camera.position.toArray(),
-      stop: smoothStop,
-      pixelRatio: currentPixelRatio,
-    }),
-    projectSamratShadowCheck: (hourAngleDeg: number, bandOffset = 0.65) => {
-      // Computes exact expected pixel coordinate of the shadow ray on the clear quadrant marble band
+    projectSamratShadowCheck: (hourAngleDeg: number, bandOffset = 0.72) => {
       const phi = (JAIPUR_LAT_DEG * Math.PI) / 180;
       const hRad = (hourAngleDeg * Math.PI) / 180;
       const originX = hourAngleDeg < 0 ? -1.25 : 1.25;
       const R = 7.9;
-      const Px = 0;
-      const Py = Math.sin(phi);
-      const Pz = -Math.cos(phi);
-      const sx = originX + R * Math.sin(hRad) + bandOffset * Px;
-      const sy = 8.6 - R * Math.cos(hRad) * Math.cos(phi) + bandOffset * Py;
-      const sz = 0 - R * Math.cos(hRad) * Math.sin(phi) + bandOffset * Pz;
+      const sx = originX + R * Math.sin(hRad);
+      const sy = 8.6 - R * Math.cos(hRad) * Math.cos(phi) + bandOffset * Math.sin(phi);
+      const sz = 0 - R * Math.cos(hRad) * Math.sin(phi) - bandOffset * Math.cos(phi);
       const v = new THREE.Vector3(sx, sy, sz).project(camera);
       return {
         world: [sx, sy, sz],
-        ndc: [v.x, v.y, v.z],
-        px: [
-          ((v.x + 1) / 2) * window.innerWidth,
-          ((-v.y + 1) / 2) * window.innerHeight,
-        ],
+        px: [((v.x + 1) / 2) * window.innerWidth, ((-v.y + 1) / 2) * window.innerHeight],
       };
     },
   };
 
-  // Initial synchronous frame
   applyFrame(0, smoothStop);
   renderer.render(scene, camera);
 
-  // Rolling frame-time check to step down pixel ratio gently on slow devices
   let rafId = 0;
-  let startMs = performance.now();
+  const startMs = performance.now();
   let lastMs = startMs;
-  let frameSamples = 0;
-  let frameSum = 0;
-  let qualityDropped = false;
+  let samples = 0;
+  let sum = 0;
+  let dropped = false;
 
   const tick = () => {
     const now = performance.now();
@@ -577,22 +597,25 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
     lastMs = now;
     const elapsed = (now - startMs) / 1000;
 
-    if (!qualityDropped && dt > 0 && dt < 200) {
-      frameSum += dt;
-      frameSamples++;
-      if (frameSamples === 45) {
-        const avg = frameSum / frameSamples;
-        if (avg > 24 && currentPixelRatio > 1.05) {
+    if (!dropped && dt > 0 && dt < 200) {
+      sum += dt;
+      samples++;
+      if (samples === 45) {
+        if (sum / samples > 24 && currentPixelRatio > 1.05) {
           currentPixelRatio = 1.0;
-          renderer.setPixelRatio(currentPixelRatio);
-          qualityDropped = true;
+          renderer.setPixelRatio(1.0);
+          dropped = true;
         }
       }
     }
 
+    pointerX += (pointerTargetX - pointerX) * 0.06;
+    pointerY += (pointerTargetY - pointerY) * 0.06;
     smoothStop += (targetStop - smoothStop) * 0.085;
-    applyFrame(elapsed, smoothStop);
-    renderer.render(scene, camera);
+    if (!contextLost) {
+      applyFrame(elapsed, smoothStop);
+      renderer.render(scene, camera);
+    }
 
     if (!reducedMotion) {
       rafId = requestAnimationFrame(tick);
@@ -603,13 +626,15 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
     rafId = requestAnimationFrame(tick);
   }
 
-  // Clean up listener hooks on page unload
   window.addEventListener(
     'pagehide',
     () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       samrat.dispose();
       fourGates.dispose();
       roundDial.dispose();
@@ -621,8 +646,6 @@ export async function mountWorld(canvas: HTMLCanvasElement): Promise<boolean> {
       lighting.dispose();
       materials.dispose();
       groundGeo.dispose();
-      ringWallGeo.dispose();
-      ringWallMat.dispose();
       renderer.dispose();
     },
     { once: true }

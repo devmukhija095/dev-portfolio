@@ -14,109 +14,91 @@ export interface SevenDialsRig {
 }
 
 /**
- * Section 8 (NEW): Seven small equatorial sundials along a stepped Jaipur terrace,
- * matching the seven technical skill groups in the resume.
+ * Section 8 (A11): Seven small equatorial sundials along a compact sculpted terrace,
+ * framed close so every dial, arc, brass gnomon, and label stands out crisply.
  */
 export function buildSevenDials(materials: MaterialBank): SevenDialsRig {
   const group = new THREE.Group();
   group.name = 'SevenDials';
   const disposables: Array<{ dispose: () => void }> = [];
 
-  const ao = createContactShadow(materials.contactShadowTexture, 30, 14, 0.62);
-  ao.position.set(0, 0.02, 0);
+  const ao = createContactShadow(materials.contactShadowTexture, 24, 10, 0.52);
+  ao.position.set(0, 0.015, 0);
   group.add(ao);
 
-  // Curved stepped terrace plinth
-  const terraceGeo = createBeveledBox(27, 0.6, 10.5, 0.08);
+  const terraceGeo = createBeveledBox(20.5, 0.55, 7.6, 0.07);
   disposables.push(terraceGeo);
   const terrace = new THREE.Mesh(terraceGeo, materials.stoneWarm);
-  terrace.position.set(0, 0.3, 0);
+  terrace.position.y = 0.275;
   terrace.receiveShadow = true;
   terrace.castShadow = true;
   group.add(terrace);
 
-  const groups = [
-    'Frontend',
-    'Backend',
-    'State',
-    'DevOps',
-    'Integrations',
-    'AI & RAG',
-    'Quality',
-  ];
-
+  const labels = ['Frontend', 'Backend', 'State', 'DevOps', 'Integrations', 'AI & RAG', 'Quality'];
   const phiRad = (JAIPUR_LAT_DEG * Math.PI) / 180;
-  const miniGnomons: THREE.Group[] = [];
+  const gnomons: THREE.Group[] = [];
 
-  const baseGeo = createBeveledBox(2.4, 0.45, 2.4, 0.05);
-  const dialDiscGeo = new THREE.TorusGeometry(0.95, 0.14, 10, 28, Math.PI);
-  const gnomonGeo = new THREE.ConeGeometry(0.12, 1.55, 4);
-  const plaqueGeo = new THREE.PlaneGeometry(2.15, 0.62);
-  disposables.push(baseGeo, dialDiscGeo, gnomonGeo, plaqueGeo);
+  const capGeo = createBeveledBox(2.05, 0.36, 2.05, 0.05);
+  const arcGeo = new THREE.TorusGeometry(0.86, 0.14, 12, 32, Math.PI);
+  const gnomonGeo = new THREE.ConeGeometry(0.11, 1.45, 4);
+  const plaqueGeo = new THREE.PlaneGeometry(1.75, 0.58);
+  disposables.push(capGeo, arcGeo, gnomonGeo, plaqueGeo);
 
-  groups.forEach((label, i) => {
-    const t = (i - 3) / 3; // -1 .. +1
-    const x = t * 10.6;
-    const z = Math.abs(t) * 1.6 - 0.5;
-    const pedH = 1.6 + (3 - Math.abs(i - 3)) * 0.45;
+  labels.forEach((label, i) => {
+    const t = (i - 3) / 3;
+    const x = t * 8.1;
+    const z = Math.abs(t) * 1.1 - 0.3;
+    const pedH = 1.9 + (3 - Math.abs(i - 3)) * 0.55;
 
-    const dialUnit = new THREE.Group();
-    dialUnit.position.set(x, 0.6, z);
+    const unit = new THREE.Group();
+    unit.position.set(x, 0.55, z);
 
-    // Tall sandstone pedestal
-    const pedGeo = createBeveledBox(1.75, pedH, 1.75, 0.06);
+    const pedGeo = createBeveledBox(1.58, pedH, 1.58, 0.05);
     disposables.push(pedGeo);
     const ped = new THREE.Mesh(pedGeo, i % 2 === 0 ? materials.stone : materials.stoneWarm);
     ped.position.y = pedH / 2;
     ped.castShadow = true;
     ped.receiveShadow = true;
-    dialUnit.add(ped);
+    unit.add(ped);
 
-    // Cap plinth
-    const cap = new THREE.Mesh(baseGeo, materials.stone);
-    cap.position.y = pedH + 0.22;
+    const cap = new THREE.Mesh(capGeo, materials.stone);
+    cap.position.y = pedH + 0.18;
     cap.castShadow = true;
     cap.receiveShadow = true;
-    dialUnit.add(cap);
+    unit.add(cap);
 
-    // Small cornflower semi-circular equatorial arc tilted at Jaipur's latitude
-    const arcHolder = new THREE.Group();
-    arcHolder.position.y = pedH + 1.05;
-    arcHolder.rotation.x = phiRad - Math.PI / 2;
+    const holder = new THREE.Group();
+    holder.position.y = pedH + 0.98;
+    holder.rotation.x = phiRad - Math.PI / 2;
 
-    const arc = new THREE.Mesh(
-      dialDiscGeo,
-      i === 3 ? materials.cornflowerDome : materials.cornflowerAccent
-    );
+    const arc = new THREE.Mesh(arcGeo, materials.cornflowerDome);
     arc.rotation.z = Math.PI;
     arc.castShadow = true;
-    arcHolder.add(arc);
+    holder.add(arc);
 
-    // Miniature tilted brass gnomon pointing North along 26.92°
     const gn = new THREE.Mesh(gnomonGeo, materials.brass);
-    gn.position.set(0, 0.2, -0.35);
+    gn.position.set(0, 0.2, -0.32);
     gn.rotation.x = -(Math.PI / 2 - phiRad);
     gn.castShadow = true;
-    arcHolder.add(gn);
+    holder.add(gn);
 
-    dialUnit.add(arcHolder);
-    miniGnomons.push(arcHolder);
+    unit.add(holder);
+    gnomons.push(holder);
 
-    // Engraved label plate on the front face of each pedestal
     const pTex = createPlaqueTexture(label);
     const pMat = new THREE.MeshStandardMaterial({ map: pTex, roughness: 0.65 });
     disposables.push(pTex, pMat);
     const plate = new THREE.Mesh(plaqueGeo, pMat);
-    plate.position.set(0, pedH * 0.55, 0.9);
-    dialUnit.add(plate);
+    plate.position.set(0, pedH * 0.58, 0.82);
+    unit.add(plate);
 
-    group.add(dialUnit);
+    group.add(unit);
   });
 
   const update = (progress: number) => {
-    miniGnomons.forEach((holder, i) => {
-      holder.position.y =
-        1.6 + (3 - Math.abs(i - 3)) * 0.45 + 1.05 + Math.sin(progress * Math.PI + i * 0.5) * 0.08;
+    gnomons.forEach((h, i) => {
+      h.position.y =
+        1.9 + (3 - Math.abs(i - 3)) * 0.55 + 0.98 + Math.sin(progress * Math.PI + i * 0.45) * 0.06;
     });
   };
 
