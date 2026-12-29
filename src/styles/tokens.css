@@ -1,0 +1,46 @@
+:root {
+  /* Palette from plan */
+  --cashmere: #ede8df;
+  --cashmere-deep: #e2dbce;
+  --cashmere-card: rgba(237, 232, 223, 0.88);
+  --cashmere-card-solid: #ede8df;
+  --espresso: #382d28;
+  --espresso-soft: #4e4039;
+  --espresso-night: #231c18;
+  --espresso-card: rgba(42, 33, 29, 0.86);
+  --cornflower: #5674c9;        /* Large 3D shapes, accents — never small text on cashmere */
+  --cornflower-deep: #435ca6;   /* Blue text on cashmere (contrast ~5.2:1) */
+  --cornflower-light: #a5b8ee;  /* Subtle blue accent on dark espresso (~7.1:1) */
+  --hairline: rgba(56, 45, 40, 0.16);
+  --hairline-strong: rgba(56, 45, 40, 0.28);
+  --hairline-dark: rgba(237, 232, 223, 0.2);
+
+  /* High-contrast text tokens */
+  --ink: #382d28;               /* ~10.9:1 on cashmere */
+  --ink-muted: #574840;         /* ~7.4:1 on cashmere */
+  --ink-on-dark: #ede8df;       /* ~10.9:1 on espresso */
+  --ink-muted-dark: #d7cec0;    /* ~7.8:1+ on espresso */
+
+  /* Typography */
+  --font-display: 'Forum', Georgia, 'Times New Roman', serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid scale */
+  --step-eyebrow: 0.78rem;
+  --step-small: 0.88rem;
+  --step-body: clamp(0.95rem, 0.93rem + 0.14vw, 1.02rem);
+  --step-lead: clamp(1.02rem, 0.98rem + 0.22vw, 1.13rem);
+  --step-h3: clamp(1.06rem, 1.01rem + 0.28vw, 1.22rem);
+  --step-h2: clamp(1.95rem, 1.6rem + 1.5vw, 2.95rem);
+  --step-h1: clamp(2.5rem, 1.95rem + 2.5vw, 4.1rem);
+
+  /* Spacing & radii */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-height: 4.5rem;
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}

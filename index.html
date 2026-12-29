@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Mukhija — Full Stack Developer · Jaipur</title>
+    <meta
+      name="description"
+      content="Interactive 3D stone observatory portfolio of Dev Mukhija, a Full Stack Developer in Jaipur building enterprise lending, multi-tenant banking, and rule-engine web applications with TypeScript, Angular 17, React, Node.js, and Python."
+    />
+    <meta name="author" content="Dev Mukhija" />
+    <meta name="theme-color" content="#ede8df" />
+
+    <!-- Open Graph / WhatsApp / LinkedIn -->
+    <link rel="canonical" href="https://devmukhija095.github.io/dev-portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://devmukhija095.github.io/dev-portfolio/" />
+    <meta property="og:title" content="Dev Mukhija — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Walk through a Jaipur-inspired stone observatory from morning to night. Real-time Samrat Yantra sundial, lending pipelines, Graviton core banking, and Business Rule Engine."
+    />
+    <meta property="og:image" content="https://devmukhija095.github.io/dev-portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Dev Mukhija's Observatory portfolio featuring the Jaipur Samrat Yantra sundial in cashmere stone and cornflower blue."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dev Mukhija — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Interactive 3D stone observatory portfolio in Jaipur with a real-time sundial."
+    />
+    <meta name="twitter:image" content="https://devmukhija095.github.io/dev-portfolio/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/forum-400.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/hanken-400.woff2"
+      crossorigin
+    />
+
+    <style>
+      @font-face {
+        font-family: 'Forum';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./fonts/forum-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./fonts/hanken-400.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('./fonts/hanken-500.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url('./fonts/hanken-600.woff2') format('woff2');
+      }
+    </style>
+
+    <!-- Structured Data for Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dev Mukhija",
+        "url": "https://devmukhija095.github.io/dev-portfolio/",
+        "jobTitle": "Full Stack Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressCountry": "IN"
+        },
+        "email": "mailto:Devmukhija999@gmail.com",
+        "sameAs": ["https://www.linkedin.com/in/dev-mukhija-64553a250"],
+        "knowsAbout": [
+          "TypeScript",
+          "Angular 17",
+          "React.js",
+          "Node.js",
+          "Express.js",
+          "Python",
+          "MongoDB",
+          "MySQL",
+          "Apache Fineract",
+          "GoRules Decision Engine",
+          "Docker",
+          "AWS"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <canvas
+      id="observatory-canvas"
+      class="world-canvas"
+      aria-hidden="true"
+    ></canvas>
+
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#overview" aria-label="Dev Mukhija — Observatory home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M5 23 A11 11 0 0 0 27 23"
+            fill="none"
+            stroke="#5674c9"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <path d="M16 5 L24 23 L16 23 Z" fill="currentColor" opacity="0.9" />
+          <path d="M16 5 L8 23 L16 23 Z" fill="currentColor" opacity="0.45" />
+        </svg>
+        <span>Dev Mukhija</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Observatory sections">
+        <a href="#overview">Sundial</a>
+        <a href="#craft">What I do</a>
+        <a href="#origination">Origination</a>
+        <a href="#servicing">Core &amp; LMS</a>
+        <a href="#vault">Security</a>
+        <a href="#graviton">Graviton</a>
+        <a href="#bre">BRE</a>
+        <a href="#skills">Skills</a>
+        <a href="#path">Path</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        Menu
+      </button>
+    </header>
+
+    <div
+      class="nav-drawer"
+      id="nav-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+      hidden
+    >
+      <div class="nav-drawer-top">
+        <span class="brand">Observatory</span>
+        <button type="button" class="nav-drawer-close" id="menu-close">
+          Close
+        </button>
+      </div>
+      <ul class="nav-drawer-list">
+        <li><a href="#overview">Sundial — Dev Mukhija</a></li>
+        <li><a href="#craft">What I do</a></li>
+        <li><a href="#origination">Loan origination</a></li>
+        <li><a href="#servicing">Loan servicing &amp; APIs</a></li>
+        <li><a href="#vault">Security &amp; limits</a></li>
+        <li><a href="#graviton">Graviton</a></li>
+        <li><a href="#bre">Business Rule Engine</a></li>
+        <li><a href="#skills">Technical skills</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-drawer-meta">
+        <span>Jaipur, India</span>
+        <span>·</span>
+        <span>Devmukhija999@gmail.com</span>
+      </div>
+    </div>
+
+    <nav class="day-rail" id="day-rail" aria-label="Section progress">
+      <a href="#overview" title="Sundial" aria-label="Sundial"></a>
+      <a href="#craft" title="What I do" aria-label="What I do"></a>
+      <a href="#origination" title="Loan origination" aria-label="Loan origination"></a>
+      <a href="#servicing" title="Loan servicing & APIs" aria-label="Loan servicing and APIs"></a>
+      <a href="#vault" title="Security & limits" aria-label="Security and limits"></a>
+      <a href="#graviton" title="Graviton" aria-label="Graviton"></a>
+      <a href="#bre" title="Business Rule Engine" aria-label="Business Rule Engine"></a>
+      <a href="#skills" title="Technical skills" aria-label="Technical skills"></a>
+      <a href="#path" title="Path" aria-label="Path"></a>
+      <a href="#contact" title="Contact" aria-label="Contact"></a>
+    </nav>
+
+    <main id="main-content" class="observatory-main">
+      <!-- 01 · Hero / Great Sundial (Real time in Jaipur) -->
+      <section
+        id="overview"
+        class="chapter chapter--hero chapter--align-left section--day"
+        data-theme="light"
+        data-stop="0"
+      >
+        <div class="panel panel--hero">
+          <p class="eyebrow">Full Stack Developer · Jaipur, India</p>
+          <h1>Dev Mukhija</h1>
+          <p class="role-line">Enterprise web applications, built end-to-end.</p>
+          <p class="lead">
+            Full Stack Developer with ~2 years of experience shipping lending
+            pipelines, multi-tenant core banking platforms, and rule-driven
+            underwriting systems with TypeScript, Angular 17, React.js, Node.js,
+            and Python.
+          </p>
+
+          <div class="solar-status" aria-live="polite">
+            <p class="solar-time">
+              <span class="solar-dot" aria-hidden="true"></span>
+              <span id="jaipur-time-label">Checking Jaipur time…</span>
+              <span class="solar-time-sub" id="jaipur-solar-sub"></span>
+            </p>
+            <details class="note-details">
+              <summary>Why is sundial time different from the clock?</summary>
+              <p class="note-details-body">
+                India uses one clock time set for 82.5° E. Jaipur sits farther
+                west at 75.82° E, so the sun reaches its highest point roughly
+                27 minutes later than 12:00 IST. Earth’s elliptical orbit shifts
+                it further across the year (the Equation of Time), placing solar
+                noon in Jaipur between about 11:19 and 11:49 on the clock.
+              </p>
+            </details>
+          </div>
+
+          <div class="action-row" id="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get in touch</a>
+            <a class="btn btn-secondary" href="#origination">See the work</a>
+          </div>
+
+          <a class="scroll-cue" href="#craft">Scroll to walk through the day ↓</a>
+        </div>
+      </section>
+
+      <!-- 02 · What I do / Sundial closer -->
+      <section
+        id="craft"
+        class="chapter chapter--align-left section--day"
+        data-theme="light"
+        data-stop="1"
+      >
+        <div class="panel">
+          <p class="eyebrow">02 · Morning · What I do</p>
+          <h2>Screens, core APIs, and the rules between them.</h2>
+          <p class="lead">
+            Comfortable owning features end-to-end from requirement gathering
+            through testing, debugging, and release.
+          </p>
+          <ul class="pillar-list">
+            <li class="pillar-item">
+              <h3>The screens</h3>
+              <p>
+                Angular 17 (Signals, Standalone Components, RxJS), React.js,
+                Redux, TypeScript, reactive forms, multi-language (i18n)
+                interfaces, Tailwind CSS, Material UI, PrimeNG, and ECharts.
+              </p>
+            </li>
+            <li class="pillar-item">
+              <h3>The core</h3>
+              <p>
+                Node.js, Express.js, and Python REST APIs with JWT and Basic
+                authentication, MongoDB and MySQL schema design, background
+                jobs, Docker, CI/CD pipelines, Nginx, and AWS (EC2, S3).
+              </p>
+            </li>
+            <li class="pillar-item">
+              <h3>The rules</h3>
+              <p>
+                GoRules decision engines, Apache Fineract multi-tenant
+                integration, AES document encryption, role-based access control,
+                and automated testing with Vitest, Jest, Playwright, and
+                Cypress.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03 · Loan origination / Four gates -->
+      <section
+        id="origination"
+        class="chapter chapter--align-right section--day"
+        data-theme="light"
+        data-stop="2"
+      >
+        <div class="panel">
+          <p class="eyebrow">03 · Morning · Kugelblitz</p>
+          <h2>Loan origination</h2>
+          <p class="subtitle">
+            Software Developer (Full Stack) · May 2025 – Present · Jaipur
+          </p>
+          <p class="lead">
+            Shipped an end-to-end 4-step origination pipeline for Individual
+            &amp; Business loans, replacing manual branch checks with automated
+            e-KYC, document OCR, and live face-matching.
+          </p>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-index">01</span>
+              <div>
+                <h3>Application intake</h3>
+                <p>Structured flows for both Individual and Business loans.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-index">02</span>
+              <div>
+                <h3>DigiLocker e-KYC</h3>
+                <p>Integrated third-party Digio / DigiLocker e-KYC verification.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-index">03</span>
+              <div>
+                <h3>Document OCR</h3>
+                <p>Automated capture and extraction replacing manual checks.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-index">04</span>
+              <div>
+                <h3>Face-matching</h3>
+                <p>Aadhaar face-matching verified at a 98% liveness threshold.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="metrics">
+            <div>
+              <span class="metric-value">500+</span>
+              <span class="metric-label">Applications per month</span>
+            </div>
+            <div>
+              <span class="metric-value">98%</span>
+              <span class="metric-label">Liveness threshold</span>
+            </div>
+            <div>
+              <span class="metric-value">60%</span>
+              <span class="metric-label">Processing time reduced</span>
+            </div>
+          </div>
+          <details class="readmore-details">
+            <summary>Read more — problem, approach, result</summary>
+            <div class="readmore-grid">
+              <div>
+                <strong>Problem</strong>
+                Individual and Business loan verification depended on manual
+                branch checks, slowing onboarding and creating operational
+                friction.
+              </div>
+              <div>
+                <strong>What I did</strong>
+                Built the 4-step end-to-end origination pipeline integrating
+                Digio / DigiLocker e-KYC, document OCR, and Aadhaar
+                face-matching at a 98% liveness threshold.
+              </div>
+              <div>
+                <strong>Result</strong>
+                Serves 500+ loan applications per month and reduced overall
+                processing time by 60%.
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 04 · Loan servicing & APIs / Round dial, 12 bars -->
+      <section
+        id="servicing"
+        class="chapter chapter--align-left section--day"
+        data-theme="light"
+        data-stop="3"
+      >
+        <div class="panel">
+          <p class="eyebrow">04 · Late morning · Backend &amp; LMS</p>
+          <h2>Loan servicing &amp; APIs</h2>
+          <p class="subtitle">
+            Kugelblitz · Backend &amp; Maintainability · May 2025 – Present
+          </p>
+          <p class="lead">
+            Designed and maintained Node.js / Express.js REST APIs, database
+            schemas, background jobs, and quality practices that keep lending
+            workflows reliable past origination.
+          </p>
+          <ul class="bullet-list">
+            <li>
+              RESTful Node.js / Express.js APIs with JWT authentication and
+              typed integration contracts.
+            </li>
+            <li>
+              Database schemas in MongoDB and MySQL supporting loan lifecycle
+              records.
+            </li>
+            <li>
+              Background jobs automating report generation and cross-system data
+              synchronization.
+            </li>
+            <li>
+              Day-based repayment schedules and EMI ceiling validation rules
+              across the lending platform.
+            </li>
+          </ul>
+          <div class="metrics">
+            <div>
+              <span class="metric-value">90%+</span>
+              <span class="metric-label">ESLint compliance</span>
+            </div>
+            <div>
+              <span class="metric-value">15+</span>
+              <span class="metric-label">i18n core screens</span>
+            </div>
+            <div>
+              <span class="metric-value">Vitest</span>
+              <span class="metric-label">Unit tests &amp; Git releases</span>
+            </div>
+          </div>
+          <details class="readmore-details">
+            <summary>Read more — problem, approach, result</summary>
+            <div class="readmore-grid">
+              <div>
+                <strong>Problem</strong>
+                Growing lending operations needed reliable scheduled reporting,
+                consistent data sync, safer legacy modules, and multi-language
+                screens.
+              </div>
+              <div>
+                <strong>What I did</strong>
+                Maintained Node.js / Express.js APIs with JWT auth, modeled
+                MongoDB and MySQL schemas, implemented background jobs, drove an
+                ESLint rollout, added i18n, and wrote Vitest unit tests while
+                managing hotfix and release branches in Git.
+              </div>
+              <div>
+                <strong>Result</strong>
+                Achieved 90%+ lint compliance across legacy modules and added
+                multi-language support to 15+ core screens.
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 05 · Stepwell Vault / Stepped water tank -->
+      <section
+        id="vault"
+        class="chapter chapter--align-right section--noon"
+        data-theme="light"
+        data-stop="4"
+      >
+        <div class="panel">
+          <p class="eyebrow">05 · Noon · Stepwell Vault</p>
+          <h2>Secure documents &amp; lending limits</h2>
+          <p class="subtitle">
+            Kugelblitz · Security &amp; Controls · May 2025 – Present
+          </p>
+          <p class="lead">
+            Sensitive loan and collateral documents are encrypted at rest and
+            gated behind authorized passphrases, alongside role-based access
+            control and multi-tenant isolation.
+          </p>
+          <ul class="bullet-list">
+            <li>
+              AES document encryption with passphrase-based access control for
+              sensitive loan and collateral files.
+            </li>
+            <li>
+              Documents stay encrypted at rest and open solely through
+              authorized passphrases.
+            </li>
+            <li>
+              Role-based access control safeguarding tenant workflows and
+              financial records.
+            </li>
+            <li>
+              Docker, CI/CD (GitHub Actions, Bitbucket Pipelines), Linux, Nginx,
+              and AWS (EC2, S3) deployment experience.
+            </li>
+          </ul>
+          <p class="note-callout">
+            The stepped water tank fills to its 75% ceiling mark as an
+            architectural illustration of controlled threshold access and
+            collateral limits. Only verified metrics from the resume appear in
+            the text.
+          </p>
+          <div class="metrics">
+            <div>
+              <span class="metric-value">AES</span>
+              <span class="metric-label">Encrypted at rest</span>
+            </div>
+            <div>
+              <span class="metric-value">RBAC</span>
+              <span class="metric-label">Role-based access</span>
+            </div>
+            <div>
+              <span class="metric-value">JWT</span>
+              <span class="metric-label">Stateless API auth</span>
+            </div>
+          </div>
+          <details class="readmore-details">
+            <summary>Read more — problem, approach, result</summary>
+            <div class="readmore-grid">
+              <div>
+                <strong>Problem</strong>
+                Sensitive loan and collateral documents cannot sit exposed at
+                rest or open without explicit authorization.
+              </div>
+              <div>
+                <strong>What I did</strong>
+                Implemented AES document encryption paired with passphrase-based
+                access control across document handling workflows.
+              </div>
+              <div>
+                <strong>Result</strong>
+                Loan and collateral files remain encrypted at rest and
+                accessible only via authorized passphrases.
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 06 · Graviton / Ring on five pylons -->
+      <section
+        id="graviton"
+        class="chapter chapter--align-left section--day"
+        data-theme="light"
+        data-stop="5"
+      >
+        <div class="panel panel--wide">
+          <p class="eyebrow">06 · Afternoon · Project</p>
+          <h2>Graviton</h2>
+          <p class="subtitle">
+            Core Banking &amp; Lending Platform · Angular 17, TypeScript · 2025 – Present
+          </p>
+          <p class="lead">
+            A multi-tenant SaaS core-banking web application spanning five
+            modules over Apache Fineract, with role-based access control serving
+            three tenant organizations.
+          </p>
+          <ul class="module-grid">
+            <li class="module-chip">
+              <h3>LOS</h3>
+              <p>Loan Origination System workflows and intake.</p>
+            </li>
+            <li class="module-chip">
+              <h3>LMS</h3>
+              <p>Loan Management System and repayment rules.</p>
+            </li>
+            <li class="module-chip">
+              <h3>Accounting</h3>
+              <p>Core banking ledger and accounting views.</p>
+            </li>
+            <li class="module-chip">
+              <h3>Admin</h3>
+              <p>Role-based access and tenant configuration.</p>
+            </li>
+            <li class="module-chip">
+              <h3>Dedupe</h3>
+              <p>Applicant deduplication checks across entries.</p>
+            </li>
+          </ul>
+          <ul class="bullet-list">
+            <li>
+              Integrated the Apache Fineract REST platform behind a typed
+              service layer with a multi-tenant HTTP interceptor — tenant-scoped
+              headers, dual-mode JWT / Basic auth, centralized error handling,
+              and session-expiry redirects.
+            </li>
+            <li>
+              Created reactive form validation engines for day-based repayments,
+              EMI ceilings, and pincode mapping, with Firebase audit logging and
+              Shepherd.js in-app onboarding tours.
+            </li>
+          </ul>
+          <div class="metrics">
+            <div>
+              <span class="metric-value">5</span>
+              <span class="metric-label">SaaS modules</span>
+            </div>
+            <div>
+              <span class="metric-value">3</span>
+              <span class="metric-label">Tenant organizations</span>
+            </div>
+            <div>
+              <span class="metric-value">Fineract</span>
+              <span class="metric-label">Typed REST layer</span>
+            </div>
+          </div>
+          <details class="readmore-details">
+            <summary>Read more — problem, approach, result</summary>
+            <div class="readmore-grid">
+              <div>
+                <strong>Problem</strong>
+                Multiple tenant organizations needed one unified core-banking UI
+                over Apache Fineract with strict tenant scoping and complex
+                lending validations.
+              </div>
+              <div>
+                <strong>What I did</strong>
+                Built five Angular 17 modules with RBAC, a multi-tenant HTTP
+                interceptor, reactive validation engines, Firebase audit
+                logging, and Shepherd.js onboarding tours.
+              </div>
+              <div>
+                <strong>Result</strong>
+                Serves LOS, LMS, Accounting, Admin, and Dedupe for 3 tenant
+                organizations from a single codebase.
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 07 · Business Rule Engine / Sunken bowl -->
+      <section
+        id="bre"
+        class="chapter chapter--align-right section--sunset"
+        data-theme="light"
+        data-stop="6"
+      >
+        <div class="panel">
+          <p class="eyebrow">07 · Late afternoon · Project</p>
+          <h2>Business Rule Engine</h2>
+          <p class="subtitle">
+            BRE &amp; Risk Underwriting Platform · React.js, TypeScript, Python · 2025 – Present
+          </p>
+          <p class="lead">
+            A React.js / TypeScript decision interface over GoRules that
+            externalizes credit policies, paired with a real-time underwriting
+            risk scorecard.
+          </p>
+          <ul class="matrix-grid">
+            <li class="matrix-card">
+              <h3>Profile</h3>
+              <p>Multi-party applicant identity and profile signals.</p>
+            </li>
+            <li class="matrix-card">
+              <h3>Business</h3>
+              <p>Operational and business underwriting criteria.</p>
+            </li>
+            <li class="matrix-card">
+              <h3>Financial</h3>
+              <p>Financial capacity and credit metrics scored live.</p>
+            </li>
+          </ul>
+          <ul class="bullet-list">
+            <li>
+              Eliminated hardcoded credit logic by externalizing policies inside
+              the GoRules decision engine.
+            </li>
+            <li>
+              Automated risk categories and decision reports delivered over REST
+              APIs.
+            </li>
+          </ul>
+          <div class="metrics">
+            <div>
+              <span class="metric-value">~3d → &lt;10m</span>
+              <span class="metric-label">Policy turnaround</span>
+            </div>
+            <div>
+              <span class="metric-value">3</span>
+              <span class="metric-label">Risk matrices</span>
+            </div>
+            <div>
+              <span class="metric-value">GoRules</span>
+              <span class="metric-label">Decision engine</span>
+            </div>
+          </div>
+          <details class="readmore-details">
+            <summary>Read more — problem, approach, result</summary>
+            <div class="readmore-grid">
+              <div>
+                <strong>Problem</strong>
+                Hardcoded credit policies forced code changes and took roughly
+                three days to deploy.
+              </div>
+              <div>
+                <strong>What I did</strong>
+                Built a React.js / TypeScript decision interface on GoRules and
+                a real-time risk scoring module evaluating Profile, Business,
+                and Financial matrices over REST APIs.
+              </div>
+              <div>
+                <strong>Result</strong>
+                Cut credit policy deployment turnaround from ~3 days to under 10
+                minutes.
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 08 · Skills / Seven small sundials -->
+      <section
+        id="skills"
+        class="chapter chapter--skills chapter--align-left section--sunset"
+        data-theme="light"
+        data-stop="7"
+      >
+        <div class="panel panel--wide">
+          <p class="eyebrow">08 · Sunset · Seven small sundials</p>
+          <h2>Technical skills</h2>
+          <p class="lead">
+            Seven disciplines across the stone terrace — modelled after the row
+            of smaller dials beside Jaipur’s great sundial.
+          </p>
+          <ul class="skill-groups">
+            <li class="skill-group">
+              <h3>Frontend</h3>
+              <p>
+                Angular 17 (Signals, Standalone Components, RxJS), React.js
+                (Hooks, functional components), Redux, TypeScript, JavaScript
+                (ES6+), HTML5, CSS3, Tailwind CSS, Material UI, PrimeNG,
+                ECharts, Vite
+              </p>
+            </li>
+            <li class="skill-group">
+              <h3>Backend &amp; APIs</h3>
+              <p>
+                Node.js, Express.js, Python, RESTful API design &amp;
+                integration, JWT / Basic auth, Webhooks, MongoDB, MySQL, SQL,
+                database schema design, background jobs
+              </p>
+            </li>
+            <li class="skill-group">
+              <h3>Architecture &amp; State</h3>
+              <p>
+                Component-based architecture, reusable component libraries,
+                state management (Redux, Signals, RxJS), reactive forms,
+                role-based access control
+              </p>
+            </li>
+            <li class="skill-group">
+              <h3>DevOps &amp; Cloud</h3>
+              <p>
+                Docker, CI/CD (GitHub Actions, Bitbucket Pipelines), Linux,
+                Nginx, AWS (EC2, S3)
+              </p>
+            </li>
+            <li class="skill-group">
+              <h3>Third-Party Integrations</h3>
+              <p>
+                Apache Fineract, Digio (DigiLocker e-KYC), GoRules Decision
+                Engine, Firebase Realtime DB, Salesforce, Zoho CRM
+              </p>
+            </li>
+            <li class="skill-group">
+              <h3>AI &amp; Emerging Tech</h3>
+              <p>
+                AI Agents, Retrieval-Augmented Generation (RAG), AI Chatbots, AI
+                Workflow Automation
+              </p>
+            </li>
+            <li class="skill-group">
+              <h3>Quality &amp; Tooling</h3>
+              <p>
+                Git, Bitbucket, ESLint, Vitest, React Testing Library, Cypress,
+                Playwright, Jest, unit &amp; E2E testing
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 09 · Path / Four stone markers with lamps -->
+      <section
+        id="path"
+        class="chapter chapter--align-left section--dark"
+        data-theme="dark"
+        data-stop="8"
+      >
+        <div class="panel panel--wide">
+          <p class="eyebrow">09 · Dusk · Four stone markers</p>
+          <h2>Path</h2>
+          <p class="lead">
+            Four terrace lamps light one by one along the stone walk from
+            university foundations to production lending systems.
+          </p>
+          <ol class="milestone-list">
+            <li class="milestone">
+              <p class="milestone-period">2021 – 2025 · Jaipur, India</p>
+              <h3>Swami Keshvanand Institute of Technology (SKIT)</h3>
+              <p class="milestone-sub">
+                B.Tech in Computer Science (full time) · CGPA: 9.1
+              </p>
+              <p>Flipkart Grid 5.0: Finalist.</p>
+            </li>
+            <li class="milestone">
+              <p class="milestone-period">Jan 2025 – Apr 2025 · Jaipur, India</p>
+              <h3>Concret.IO</h3>
+              <p class="milestone-sub">Salesforce Developer</p>
+              <p>
+                Built reusable Lightning Web Components, Apex controllers, and
+                Async Apex (Batch / Queueable) with &gt;90% test coverage;
+                configured record-triggered Flows, Agentforce AI agents, and
+                webhook integrations in Zoho CRM.
+              </p>
+            </li>
+            <li class="milestone">
+              <p class="milestone-period">May 2025 – Present · Jaipur, India</p>
+              <h3>Kugelblitz</h3>
+              <p class="milestone-sub">Software Developer (Full Stack)</p>
+              <p>
+                4-step loan origination serving 500+ apps/month, Node.js /
+                Express REST APIs, MongoDB &amp; MySQL schemas, background jobs,
+                AES document encryption, ESLint 90%+, i18n across 15+ core
+                screens, and Vitest unit tests.
+              </p>
+            </li>
+            <li class="milestone">
+              <p class="milestone-period">2025 – Present</p>
+              <h3>Graviton &amp; BRE</h3>
+              <p class="milestone-sub">
+                Core Banking &amp; Risk Underwriting Platforms
+              </p>
+              <p>
+                Multi-tenant Angular 17 core-banking suite over Apache Fineract
+                and React.js / Python decision engine on GoRules.
+              </p>
+            </li>
+          </ol>
+          <div class="certs-block">
+            <h3>Achievements &amp; Certificates</h3>
+            <ul class="certs-list">
+              <li>Flipkart Grid 5.0: Finalist</li>
+              <li>Salesforce Certified: AgentForce Specialist</li>
+              <li>Salesforce Certified: AI Associate</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 · Contact / Sundial under star trails -->
+      <section
+        id="contact"
+        class="chapter chapter--align-left chapter--closing section--dark"
+        data-theme="dark"
+        data-stop="9"
+      >
+        <div class="panel">
+          <p class="eyebrow">10 · Night · Star trails</p>
+          <h2>The day is complete.</h2>
+          <p class="lead">
+            Open to Full Stack Developer roles and engineering conversations
+            around enterprise web applications, lending platforms, and developer
+            tooling.
+          </p>
+          <p class="meta-line">Based in Jaipur, India</p>
+
+          <div class="contact-links" id="contact-links">
+            <a
+              class="contact-link"
+              href="mailto:Devmukhija999@gmail.com"
+              id="email-link"
+            >
+              <span>Devmukhija999@gmail.com</span>
+              <span class="contact-link-label">Email ↗</span>
+            </a>
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/dev-mukhija-64553a250"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="linkedin-link"
+            >
+              <span>linkedin.com/in/dev-mukhija-64553a250</span>
+              <span class="contact-link-label">LinkedIn ↗</span>
+            </a>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="copy-email-btn">
+              Copy email address
+            </button>
+            <a class="btn btn-secondary" href="#overview">Back to the sundial ↑</a>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+          <footer class="site-footer">
+            Built with TypeScript, Vite, and Three.js. Self-hosted fonts, no
+            tracking cookies, no external CDNs.
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
