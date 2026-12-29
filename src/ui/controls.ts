@@ -1,16 +1,23 @@
 import { CONTENT } from '../content';
 import { computeJaipurSun, formatISTTime, formatSolarTime } from '../world/sun';
 
+export interface ActiveSectionState {
+  id: string;
+  theme: 'light' | 'dark';
+  index: number;
+}
+
 /**
- * Lightweight DOM interactions:
- * - mobile navigation drawer with strict Tab / Shift+Tab focus trap (C2) & Escape close
+ * Sets up lightweight DOM interactions before 3D loads:
+ * - mobile navigation drawer (with Escape & focus restoration)
  * - copy email button with accessible live feedback
- * - live Jaipur clock vs true solar time readout (adapts hero day/night ink cleanly)
- * - scrollspy updating header contrast & active navigation link
+ * - live Jaipur clock vs true sundial time readout
+ * - optional resume PDF / GitHub links if configured in content.ts
+ * - scrollspy updating header theme and active navigation state
  */
 export function initUI(): () => void {
   const header = document.getElementById('site-header');
-  const mainEl = document.getElementById('main-content');
+  const dayRail = document.getElementById('day-rail');
   const menuToggle = document.getElementById('menu-toggle');
   const menuClose = document.getElementById('menu-close');
   const drawer = document.getElementById('nav-drawer');
@@ -18,22 +25,37 @@ export function initUI(): () => void {
   const copyFeedback = document.getElementById('copy-feedback');
   const timeLabel = document.getElementById('jaipur-time-label');
   const solarSub = document.getElementById('jaipur-solar-sub');
-  const overviewSection = document.getElementById('overview');
+  const heroActions = document.getElementById('hero-actions');
+  const contactLinks = document.getElementById('contact-links');
 
-  const getFocusableInDrawer = (): HTMLElement[] => {
-    if (!drawer) return [];
-    return Array.from(
-      drawer.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    ).filter((el) => el.offsetParent !== null);
-  };
+  // Optional Phase 5 hooks (rendered only when configured in content.ts)
+  if (CONTENT.contact.resumePdfUrl && heroActions) {
+    const a = document.createElement('a');
+    a.className = 'btn btn-secondary';
+    a.href = CONTENT.contact.resumePdfUrl;
+    a.setAttribute('download', '');
+    a.textContent = CONTENT.contact.resumeLabel;
+    heroActions.appendChild(a);
+  }
+  if (CONTENT.contact.githubUrl && contactLinks) {
+    const a = document.createElement('a');
+    a.className = 'contact-link';
+    a.href = CONTENT.contact.githubUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const spanUrl = document.createElement('span');
+    spanUrl.textContent = CONTENT.contact.githubUrl.replace(/^https?:\/\//, '');
+    const spanLbl = document.createElement('span');
+    spanLbl.className = 'contact-link-label';
+    spanLbl.textContent = 'GitHub ↗';
+    a.append(spanUrl, spanLbl);
+    contactLinks.appendChild(a);
+  }
 
+  // Mobile drawer
   const openDrawer = () => {
     if (!drawer || !menuToggle) return;
     drawer.hidden = false;
-    mainEl?.setAttribute('inert', '');
-    header?.setAttribute('inert', '');
     requestAnimationFrame(() => drawer.classList.add('is-open'));
     menuToggle.setAttribute('aria-expanded', 'true');
     menuClose?.focus();
@@ -42,12 +64,10 @@ export function initUI(): () => void {
   const closeDrawer = (restoreFocus = true) => {
     if (!drawer || !menuToggle || drawer.hidden) return;
     drawer.classList.remove('is-open');
-    mainEl?.removeAttribute('inert');
-    header?.removeAttribute('inert');
     menuToggle.setAttribute('aria-expanded', 'false');
     window.setTimeout(() => {
       if (!drawer.classList.contains('is-open')) drawer.hidden = true;
-    }, 240);
+    }, 260);
     if (restoreFocus) menuToggle.focus();
   };
 
@@ -56,26 +76,9 @@ export function initUI(): () => void {
   drawer?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => closeDrawer(false));
   });
-
-  // Strict keyboard focus trap inside open mobile menu (C2)
   const onKeyDown = (e: KeyboardEvent) => {
-    if (!drawer || drawer.hidden) return;
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape' && drawer && !drawer.hidden) {
       closeDrawer(true);
-      return;
-    }
-    if (e.key === 'Tab') {
-      const items = getFocusableInDrawer();
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
     }
   };
   document.addEventListener('keydown', onKeyDown);
@@ -102,21 +105,33 @@ export function initUI(): () => void {
     }, 4000);
   });
 
-  // Live Jaipur time & day/night hero theme
-  let isNightHero = false;
+  // Live Jaipur time & solar readout
+  const overviewSection = document.getElementById('overview');
+  const applyHeroTheme = (isDaylight: boolean) => {
+    if (!overviewSection) return;
+    overviewSection.dataset.theme = isDaylight ? 'light' : 'dark';
+    overviewSection.classList.toggle('section--dark', !isDaylight);
+    overviewSection.classList.toggle('section--day', isDaylight);
+    if (!isDaylight) {
+      document.documentElement.style.setProperty('color-scheme', 'light');
+    }
+  };
+
   const updateClock = (overrideDate?: Date) => {
     if (!timeLabel || !solarSub) return;
     const now = overrideDate ?? new Date();
     const sun = computeJaipurSun(now);
-    isNightHero = !sun.isDaylight;
-    overviewSection?.classList.toggle('is-night-hero', isNightHero);
-    overviewSection?.classList.toggle('is-dark-ctx', isNightHero);
-    timeLabel.textContent = `${formatISTTime(now)} in Jaipur`;
-    solarSub.textContent = sun.isDaylight
-      ? `· sundial ${formatSolarTime(sun.trueSolarMinutes)}`
-      : '· after sunset — lit dome under stars';
+    applyHeroTheme(sun.isDaylight);
+    const clockText = formatISTTime(now);
+    timeLabel.textContent = `${clockText} in Jaipur`;
+    if (sun.isDaylight) {
+      solarSub.textContent = `· sundial reads ${formatSolarTime(sun.trueSolarMinutes)}`;
+    } else {
+      solarSub.textContent = '· after sunset — lit dome under stars';
+    }
   };
 
+  // Support URL parameter ?jaipurTime=YYYY-MM-DDTHH:MM for deterministic testing/screenshots
   const params = new URLSearchParams(window.location.search);
   const forcedTimeParam = params.get('jaipurTime');
   let clockInterval = 0;
@@ -126,47 +141,43 @@ export function initUI(): () => void {
         ? forcedTimeParam
         : `${forcedTimeParam}:00+05:30`
     );
-    updateClock(Number.isNaN(parsed.getTime()) ? undefined : parsed);
+    if (!Number.isNaN(parsed.getTime())) {
+      updateClock(parsed);
+    } else {
+      updateClock();
+    }
   } else {
     updateClock();
     clockInterval = window.setInterval(() => updateClock(), 30_000);
   }
 
-  // Scrollspy adapting header ink cleanly across sky hero, cashmere day & espresso night
+  // Scrollspy for active nav link and light/dark header adaptation
   const sections = Array.from(document.querySelectorAll<HTMLElement>('section.chapter[id]'));
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-desktop a'));
+  const railLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.day-rail a'));
+
+  const setActiveSection = (section: HTMLElement | undefined) => {
+    if (!section) return;
+    const id = section.id;
+    const isDark = section.dataset.theme === 'dark';
+    header?.classList.toggle('is-dark', isDark);
+    dayRail?.classList.toggle('is-dark', isDark);
+    navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+    railLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+  };
 
   const onScroll = () => {
     const scrollY = window.scrollY;
-    header?.classList.toggle('is-scrolled', scrollY > 48);
+    header?.classList.toggle('is-scrolled', scrollY > 18);
     const probe = window.innerHeight * 0.42;
     let active = sections[0];
     for (const s of sections) {
-      if (s.getBoundingClientRect().top <= probe) {
+      const rect = s.getBoundingClientRect();
+      if (rect.top <= probe) {
         active = s;
       }
     }
-    if (!active) return;
-    const isHero = active.id === 'overview';
-    const isDark = active.dataset.theme === 'dark' || (isHero && isNightHero);
-    header?.classList.toggle('is-light-ink', isHero || isDark);
-    header?.classList.toggle('is-dark', isDark);
-
-    // Map secondary stops to their parent 5-item nav bucket (B3)
-    const bucketMap: Record<string, string> = {
-      origination: 'origination',
-      servicing: 'origination',
-      vault: 'origination',
-      graviton: 'graviton',
-      bre: 'graviton',
-      skills: 'skills',
-      path: 'path',
-      contact: 'contact',
-    };
-    const activeBucket = bucketMap[active.id] ?? '';
-    navLinks.forEach((a) => {
-      a.classList.toggle('is-active', a.getAttribute('href') === `#${activeBucket}`);
-    });
+    setActiveSection(active);
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
